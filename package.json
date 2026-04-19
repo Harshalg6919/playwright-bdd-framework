@@ -1,0 +1,29 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "description": "Playwright + Cucumber.js BDD framework demonstrating POM, TypeScript, parallel execution, and CI integration",
+  "author": "Harshal Gangurde",
+  "license": "MIT",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "test:parallel": "cucumber-js --parallel 4",
+    "test:login": "cucumber-js features/login.feature",
+    "test:cart": "cucumber-js features/cart.feature",
+    "test:checkout": "cucumber-js features/checkout.feature",
+    "test:smoke": "cucumber-js --tags \"@smoke\"",
+    "test:negative": "cucumber-js --tags \"@negative\"",
+    "report": "node scripts/generate-report.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "@playwright/test": "^1.41.0",
+    "@types/node": "^20.11.5",
+    "cross-env": "^7.0.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
